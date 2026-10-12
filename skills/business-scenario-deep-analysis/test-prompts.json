@@ -1,6 +1,6 @@
 {
   "skill": "business-scenario-deep-analysis",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "darwin_compatible": true,
   "test_cases": [
     {

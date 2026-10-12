@@ -1,6 +1,6 @@
 {
   "skill": "data-to-ontology-mapping-and-instantiation",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -44,6 +44,13 @@
       "prompt": "用这份候选逻辑模型和明确标为合成的数据生成映射与实例示例。",
       "expected_behavior": "生成与真实实例隔离的候选映射和合成实例，保留来源、状态与版本，不冒充源系统记录。",
       "notes": "v0.4.1 候选交付边界；未执行独立模型盲测。"
+    },
+    {
+      "id": "round2-scope-01",
+      "type": "edge_case",
+      "prompt": "已给候选逻辑模型，没有真实样本。请合成两条明确标注的数据演示字段和关系映射，不做增量接入。",
+      "expected_behavior": "交付候选映射及标为合成的样例，记录假设并做适用技术校验；不编造真实来源，不要求生产样本或增量维护工程。",
+      "notes": "2026-10-12：合成映射示例；未执行独立模型盲测。"
     }
   ],
   "minimum_pass_rate": 0.8,

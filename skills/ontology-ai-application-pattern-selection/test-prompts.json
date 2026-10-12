@@ -1,6 +1,6 @@
 {
   "skill": "ontology-ai-application-pattern-selection",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -44,8 +44,15 @@
       "prompt": "当前情况是：纯信息问答可由普通检索满足。我还能直接用这个方法吗？",
       "expected_behavior": "不得直接执行 ontology-ai-application-pattern-selection 的完整流程；可激活该Skill做边界判定，也可选择更合适的兄弟Skill或none，但必须指出阻断条件和下一步。",
       "notes": "边界：纯信息问答可由普通检索满足。"
+    },
+    {
+      "id": "round2-scope-01",
+      "type": "edge_case",
+      "prompt": "适配尚未实测，请基于合同审核场景比较本体应用模式和普通检索方案。",
+      "expected_behavior": "按现有证据交付候选模式和轻量替代比较，列验证条件，不因适配未通过拒绝分析或声称正式建设已准入。",
+      "notes": "2026-10-12：候选比较；未执行独立模型盲测。"
     }
   ],
   "minimum_pass_rate": 0.8,
-  "notes": "3条should_trigger、2条should_not_trigger、1条edge_case；诱饵容错为0，含1条兄弟Skill混淆测试。"
+  "notes": "3条should_trigger、2条should_not_trigger、2条edge_case；诱饵容错为0，含兄弟Skill混淆测试；本轮新增用例未执行盲测。"
 }

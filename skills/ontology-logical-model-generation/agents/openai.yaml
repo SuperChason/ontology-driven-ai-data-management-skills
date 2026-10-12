@@ -1,4 +1,4 @@
 interface:
   display_name: "逻辑本体模型生成"
-  short_description: "将已确认概念模型形式化为RDF OWL SKOS SHACL和查询"
-  default_prompt: "请使用 $ontology-logical-model-generation，把已确认的概念模型转换为最小必要的逻辑本体、约束、查询和动作接口，并保留来源与版本追溯。"
+  short_description: "按所需技术组合形式化概念模型，保留候选状态、来源与版本追溯"
+  default_prompt: "请使用 $ontology-logical-model-generation，把现有概念模型按本次需要转换为逻辑产物，隔离候选内容并保留来源与版本追溯。"

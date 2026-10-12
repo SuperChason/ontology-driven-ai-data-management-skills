@@ -1,6 +1,6 @@
 {
   "skill": "ai-training-inference-data-asset-governance",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -42,10 +42,17 @@
       "id": "edge-01",
       "type": "edge_case",
       "prompt": "当前情况是：资产消费者和责任人尚未明确。我还能直接用这个方法吗？",
-      "expected_behavior": "不得直接执行 ai-training-inference-data-asset-governance 的完整流程；可激活该Skill做边界判定，也可选择更合适的兄弟Skill或none，但必须指出阻断条件和下一步。",
+      "expected_behavior": "应盘点消费者、完成资产分类并记录责任缺口；不得假定责任与生产授权已落实。",
       "notes": "边界：资产消费者和责任人尚未明确。"
+    },
+    {
+      "id": "round2-scope-01",
+      "type": "edge_case",
+      "prompt": "我们有训练样本、在线事实和推理日志，责任人还没定，先分类并标出责任缺口。",
+      "expected_behavior": "完成分类和责任缺口分析；不假定资产已获生产授权，也不要求先指定责任人再开始。",
+      "notes": "2026-10-12：责任缺口治理；未执行独立模型盲测。"
     }
   ],
   "minimum_pass_rate": 0.8,
-  "notes": "3条should_trigger、2条should_not_trigger、1条edge_case；诱饵容错为0，含1条兄弟Skill混淆测试。"
+  "notes": "3条should_trigger、2条should_not_trigger、2条edge_case；诱饵容错为0，含兄弟Skill混淆测试；本轮新增用例未执行盲测。"
 }

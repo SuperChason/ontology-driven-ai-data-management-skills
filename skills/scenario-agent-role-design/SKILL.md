@@ -4,7 +4,7 @@ description: |
   用于业务场景已初步明确，需要判断智能体能帮助哪一部分、在场景中发挥什么作用，并划分Agent、确定性系统和人工职责，用户出现“这个场景智能体能做什么”“先识别Agent的作用”或 agent role in scenario, human-system-agent boundary 等信号时调用。不适用于已经确定Agent任务、只需设计具体Action契约。
 metadata:
   tags: "agent-role, task-identification, value-positioning, responsibility-boundary, human-in-the-loop, enterprise-ai, ontology-driven"
-  related-skills: "ontology-ai-scenario-fit-and-spike:depends-on, business-scenario-deep-analysis:feeds-into, risk-based-agent-action-modes:composes-with"
+  related-skills: "ontology-ai-scenario-fit-and-spike:composes-with, business-scenario-deep-analysis:feeds-into, risk-based-agent-action-modes:composes-with"
 ---
 
 # 识别场景中的智能体作用与任务
@@ -62,7 +62,7 @@ metadata:
 
 ## 相关 Skills
 
-- `depends-on` → `ontology-ai-scenario-fit-and-spike`；先完成本体适配初判。
+- `composes-with` → `ontology-ai-scenario-fit-and-spike`；任务涉及本体路线选择时评估适配，已有可靠判断直接复用。
 - `feeds-into` → `business-scenario-deep-analysis`；把候选任务放回完整业务过程验证。
 - `composes-with` → `risk-based-agent-action-modes`；高风险任务继续确定行动模式。
 

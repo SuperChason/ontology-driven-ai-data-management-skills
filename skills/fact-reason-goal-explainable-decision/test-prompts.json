@@ -1,6 +1,6 @@
 {
   "skill": "fact-reason-goal-explainable-decision",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "darwin_compatible": true,
   "test_cases": [
     {

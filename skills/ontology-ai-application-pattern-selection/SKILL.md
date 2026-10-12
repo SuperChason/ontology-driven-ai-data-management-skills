@@ -11,7 +11,7 @@ metadata:
 
 ## 方法骨架
 
-- 在本体路线已经通过适配验证后，从六类应用模式中选择业务形态。
+- 依据适配证据从六类模式中选择业务形态；未验证时给出候选比较及验证条件。
 - 流程自动化处理规则明确的动态流程，自主运营处理持续数据—规则闭环。
 - 多维决策聚合多源事实和目标，跨领域协同连接多部门、多系统与多Agent。
 - 知识解析聚焦单任务深度推理，多场景统筹用PDCA协调持续计划与执行。
@@ -35,7 +35,7 @@ metadata:
 
 ### 与相邻 Skill 的区分
 
-- 与 `ontology-ai-scenario-fit-and-spike`：场景适配先判断本体路线是否成立；本 skill 只在通过后选择应用模式。
+- 与 `ontology-ai-scenario-fit-and-spike`：场景适配提供本体必要性证据；本 Skill 可先比较候选模式，正式建设依据适配结果。
 - 与 `risk-based-agent-action-modes`：本 skill 决定整体业务形态；行动模式决定其中具体动作的自动化与人工控制。
 
 ## 执行步骤
@@ -79,7 +79,7 @@ metadata:
 
 ### 不要在以下情况使用
 
-- 还没有证明场景需要本体
+- 未证明本体必要性却据此启动正式建设；候选模式比较可继续
 - 纯信息问答可由普通检索满足
 - 仅凭技术偏好选择多Agent或PDCA
 
@@ -97,7 +97,7 @@ metadata:
 
 ## 相关 Skills
 
-- `depends-on` → `ontology-ai-scenario-fit-and-spike`；场景适配先判断本体路线是否成立；本 skill 只在通过后选择应用模式。
+- `depends-on` → `ontology-ai-scenario-fit-and-spike`；场景适配提供本体必要性证据；本 Skill 可先比较候选模式，正式建设依据适配结果。
 - `composes-with` → `risk-based-agent-action-modes`；本 skill 决定整体业务形态；行动模式决定其中具体动作的自动化与人工控制。
 
 ## 审计信息

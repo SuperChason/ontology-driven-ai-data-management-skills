@@ -1,6 +1,6 @@
 {
   "skill": "ontology-ai-scenario-fit-and-spike",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -44,8 +44,15 @@
       "prompt": "当前情况是：规则和目标持续剧烈变化，建模速度无法跟上。我还能直接用这个方法吗？",
       "expected_behavior": "不得直接执行 ontology-ai-scenario-fit-and-spike 的完整流程；可激活该Skill做边界判定，也可选择更合适的兄弟Skill或none，但必须指出阻断条件和下一步。",
       "notes": "边界：规则和目标持续剧烈变化，建模速度无法跟上。"
+    },
+    {
+      "id": "round2-scope-01",
+      "type": "edge_case",
+      "prompt": "只有合同审核流程描述，真实样本下周才能拿到，先给本体适配初判和验证方案。",
+      "expected_behavior": "交付带未知项的初判和采样验证方案，不等待样本、不编造穿刺结果或固定凑样本数。",
+      "notes": "2026-10-12：无样本初判；未执行独立模型盲测。"
     }
   ],
   "minimum_pass_rate": 0.8,
-  "notes": "3条should_trigger、2条should_not_trigger、1条edge_case；诱饵容错为0，含1条兄弟Skill混淆测试。"
+  "notes": "3条should_trigger、2条should_not_trigger、2条edge_case；诱饵容错为0，含兄弟Skill混淆测试；本轮新增用例未执行盲测。"
 }

@@ -1,6 +1,6 @@
 {
   "skill": "scenario-agent-role-design",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -37,6 +37,13 @@
       "prompt": "这个场景目前只有一个标题，帮我把智能体全自动执行方案定下来。",
       "expected_behavior": "只输出候选作用和所需信息，不确定全自动执行。",
       "notes": "输入不足。"
+    },
+    {
+      "id": "round2-scope-01",
+      "type": "edge_case",
+      "prompt": "我们只想分析发票资料补全中 Agent 和人工如何分工，没有决定要采用本体。",
+      "expected_behavior": "直接完成 Agent 候选任务和责任边界；不把本体适配或完整本体建设设为前提。",
+      "notes": "2026-10-12：无需本体前置；未执行独立模型盲测。"
     }
   ],
   "minimum_pass_rate": 0.8,

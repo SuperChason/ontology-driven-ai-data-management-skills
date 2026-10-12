@@ -1,7 +1,7 @@
 ---
 name: seven-plus-one-semantic-mapping
 description: |
-  用于需要把业务描述映射为本体语义、要检查Agent知识、规则、权限和动作是否完整，用户出现“按7+1映射一下”“这个场景缺哪些语义”或 7+1 semantic mapping, ontology schema, action semantics 等信号时调用。不适用于输入知识仍处于自由讨论、没有来源和责任人。
+  用于需要把业务描述映射为本体语义、要检查Agent知识、规则、权限和动作是否完整，用户出现“按7+1映射一下”“这个场景缺哪些语义”或 7+1 semantic mapping, ontology schema, action semantics 等信号时调用。未确认知识可形成候选映射，来源与责任缺口单列；不将其作为生产规则。
 metadata:
   tags: "semantic-framework, W3C, reasoning-model, permission, evaluation, enterprise-ai, ontology-driven"
   related-skills: "twenty-nine-sentence-knowledge-extraction:depends-on, scenario-related-semantic-modeling:composes-with, fact-reason-action-business-loop:composes-with"
@@ -11,12 +11,12 @@ metadata:
 
 ## 方法骨架
 
-- 把确认后的业务知识映射为七类语义能力和一类目标评估。
+- 把业务知识按确认状态映射为七类语义能力和一类目标评估，候选与已确认条目保持隔离。
 - 七类覆盖资源与关系、类层级与约束、统一术语、业务规则、流程服务、权限策略、查询与数据操作。
 - 附加的一类把Agent任务目标、效果指标、判定依据和质量标准写清。
 - 映射时同时保留自然语言、形式表达、来源、版本和责任人。
 - 任何缺失项都要显式标记，尤其是权限、Action前置条件和评估规则。
-- 结果是一张可审查、可测试、可进入运行时的语义映射表。
+- 结果是一张可审查、可测试且保留确认状态的语义映射表；进入运行时另满足适用准入条件。
 
 需要完整维度、工程产物和技术选择时读取 [7+1 语义维度](references/semantic-dimensions.md)。
 
@@ -45,7 +45,7 @@ metadata:
 按当前任务选择必要步骤；已有可靠成果直接复用：
 
 1. **确认输入**
-   - 动作：只接收已标注来源、适用范围和确认状态的知识条目。
+   - 动作：读取或补记来源、适用范围和确认状态；无法核验的条目保留原描述并标记假设、来源或责任缺口。
    - 完成标准：未确认内容单列，不进入生产映射。
 
 2. **映射七类语义**
@@ -79,7 +79,7 @@ metadata:
 
 ### 不要在以下情况使用
 
-- 输入知识仍处于自由讨论、没有来源和责任人
+- 将自由讨论、来源或责任未定的候选映射直接作为正式业务规则
 - 只做概念科普，无需机器推理或行动
 - 简单字段映射能够满足需求
 
@@ -97,7 +97,7 @@ metadata:
 
 ## 相关 Skills
 
-- `depends-on` → `twenty-nine-sentence-knowledge-extraction`；先形成有来源的建模语句。
+- `depends-on` → `twenty-nine-sentence-knowledge-extraction`；复用已有来源及状态清晰的知识条目，必要时补提取，不要求重做整套访谈。
 - `composes-with` → `scenario-related-semantic-modeling` 与 `fact-reason-action-business-loop`；7+1用于完整性检查和形式化建议。
 
 ## 审计信息

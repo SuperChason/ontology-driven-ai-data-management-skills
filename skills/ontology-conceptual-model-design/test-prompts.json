@@ -1,6 +1,6 @@
 {
   "skill": "ontology-conceptual-model-design",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -37,6 +37,13 @@
       "prompt": "请把所有继承、组成、状态和权限全部塞进一张图。",
       "expected_behavior": "应按审查目的拆分视图并保持编号一致。",
       "notes": "大图边界。"
+    },
+    {
+      "id": "round2-scope-01",
+      "type": "edge_case",
+      "prompt": "只评审项目包含任务的组成关系，没有动作、继承或状态设计，给我一个可审查概念图。",
+      "expected_behavior": "交付组成关系图及必要定义来源，不误建is-a，不为了固定输出增画十类视图。",
+      "notes": "2026-10-12：按问题选视图；未执行独立模型盲测。"
     }
   ],
   "minimum_pass_rate": 0.8,

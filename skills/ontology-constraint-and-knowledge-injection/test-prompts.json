@@ -1,6 +1,6 @@
 {
   "skill": "ontology-constraint-and-knowledge-injection",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -44,8 +44,15 @@
       "prompt": "当前情况是：把微调当作实时事实更新机制。我还能直接用这个方法吗？",
       "expected_behavior": "不得直接执行 ontology-constraint-and-knowledge-injection 的完整流程；可激活该Skill做边界判定，也可选择更合适的兄弟Skill或none，但必须指出阻断条件和下一步。",
       "notes": "边界：把微调当作实时事实更新机制。"
+    },
+    {
+      "id": "round2-scope-01",
+      "type": "edge_case",
+      "prompt": "预算审核助手还没定最小知识范围，也没有性能对比数据，请先比较 Prompt、RAG 和微调。",
+      "expected_behavior": "提炼候选知识范围并给出初步路径比较及验证设计；缺少测量数据保持候选，不编造性能结果或停止分析。",
+      "notes": "2026-10-12：候选知识范围；未执行独立模型盲测。"
     }
   ],
   "minimum_pass_rate": 0.8,
-  "notes": "3条should_trigger、2条should_not_trigger、1条edge_case；诱饵容错为0，含1条兄弟Skill混淆测试。"
+  "notes": "3条should_trigger、2条should_not_trigger、2条edge_case；诱饵容错为0，含兄弟Skill混淆测试；本轮新增用例未执行盲测。"
 }

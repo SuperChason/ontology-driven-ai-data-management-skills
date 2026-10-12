@@ -1,6 +1,6 @@
 {
   "skill": "ontology-logical-model-generation",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -44,6 +44,13 @@
       "prompt": "概念模型尚待专家确认，先按列明的假设生成候选 TTL 和 SHACL，不部署。",
       "expected_behavior": "生成隔离的候选逻辑模型并完成可执行自检；保留假设和来源，不等待专家确认才开始，也不声明生产可用。",
       "notes": "v0.4.1 候选交付边界；未执行独立模型盲测。"
+    },
+    {
+      "id": "round2-scope-01",
+      "type": "edge_case",
+      "prompt": "请只把已确认项目与任务组成关系生成 TTL 类关系模型；本轮不需要词表、查询或动作。",
+      "expected_behavior": "交付可解析模型、必要元数据和追溯，不附加SKOS、SPARQL或Action工程。",
+      "notes": "2026-10-12：最小技术组合；未执行独立模型盲测。"
     }
   ],
   "minimum_pass_rate": 0.8,
