@@ -1,6 +1,6 @@
 {
   "skill": "fact-reason-action-business-loop",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -51,6 +51,13 @@
       "prompt": "目标大致是减少合同审核重复录入，触发和授权机制没定，请先拆一份候选事实事理行动闭环。",
       "expected_behavior": "交付基于明确假设的候选闭环、关键缺口和受控行动建议，不执行高风险动作。",
       "notes": "2026-10-12：候选闭环；未执行独立模型盲测。"
+    },
+    {
+      "id": "scope-01",
+      "type": "should_trigger",
+      "prompt": "按事实、事理、行动串起设备异常报警到派修反馈的闭环。",
+      "expected_behavior": "选择 fact-reason-action-business-loop。把事实和业务规则连到受控行动，找出授权、回执与反馈缺口，按问题范围交付。",
+      "notes": "目录选用测试。"
     }
   ],
   "minimum_pass_rate": 0.8,

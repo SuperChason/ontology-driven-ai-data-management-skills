@@ -1,6 +1,6 @@
 {
   "skill": "twenty-nine-sentence-knowledge-extraction",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -58,6 +58,13 @@
       "prompt": "已有制度材料，请只提取合同金额规则和例外，其他语义类别本轮不处理。",
       "expected_behavior": "直接从材料提取相关类别和证据，不启动逐题访谈，不生成29行回答或无关类别空表。",
       "notes": "2026-10-12：局部文档提取；未执行独立模型盲测。"
+    },
+    {
+      "id": "scope-01",
+      "type": "should_trigger",
+      "prompt": "按 29 句话里的权限部分提取 P2 的候选语句。P2 草案第 3 条写着“仓管员只能改本仓尚未提交的盘点单”。 ",
+      "expected_behavior": "选择 twenty-nine-sentence-knowledge-extraction。按 29 类建模语句提取可追溯知识，保留例外和待确认项，按问题范围交付。",
+      "notes": "目录选用测试。"
     }
   ],
   "minimum_pass_rate": 0.8,

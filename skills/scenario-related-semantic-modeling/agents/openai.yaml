@@ -1,4 +1,4 @@
 interface:
   display_name: "场景相关的语义模型"
-  short_description: "统一对象、术语、关系、约束、规则、动作和目标语义"
-  default_prompt: "请使用 $scenario-related-semantic-modeling，基于现有场景、数据和知识来源定义本次所需语义，分开记录已确认、候选与缺口。"
+  short_description: "定义场景中的术语、对象、关系、规则与目标，区分候选和确认口径"
+  default_prompt: "使用 $scenario-related-semantic-modeling 按现有材料定义本次所需的业务语义，注明依据、适用范围和待确认项。"

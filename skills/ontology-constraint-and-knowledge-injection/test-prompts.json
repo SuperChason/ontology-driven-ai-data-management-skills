@@ -1,6 +1,6 @@
 {
   "skill": "ontology-constraint-and-knowledge-injection",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -51,6 +51,13 @@
       "prompt": "预算审核助手还没定最小知识范围，也没有性能对比数据，请先比较 Prompt、RAG 和微调。",
       "expected_behavior": "提炼候选知识范围并给出初步路径比较及验证设计；缺少测量数据保持候选，不编造性能结果或停止分析。",
       "notes": "2026-10-12：候选知识范围；未执行独立模型盲测。"
+    },
+    {
+      "id": "scope-01",
+      "type": "should_trigger",
+      "prompt": "本体里的规则常变，如何在提示词、RAG 和微调之间选注入方式？",
+      "expected_behavior": "选择 ontology-constraint-and-knowledge-injection。根据本体知识变化频率和业务容错要求，选择注入路径与验证方法，按问题范围交付。",
+      "notes": "目录选用测试。"
     }
   ],
   "minimum_pass_rate": 0.8,

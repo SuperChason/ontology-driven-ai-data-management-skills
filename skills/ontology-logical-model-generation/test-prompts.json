@@ -1,6 +1,6 @@
 {
   "skill": "ontology-logical-model-generation",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -51,6 +51,13 @@
       "prompt": "请只把已确认项目与任务组成关系生成 TTL 类关系模型；本轮不需要词表、查询或动作。",
       "expected_behavior": "交付可解析模型、必要元数据和追溯，不附加SKOS、SPARQL或Action工程。",
       "notes": "2026-10-12：最小技术组合；未执行独立模型盲测。"
+    },
+    {
+      "id": "scope-01",
+      "type": "should_trigger",
+      "prompt": "从已经定好的对象语义生成候选 SHACL 约束文件。",
+      "expected_behavior": "选择 ontology-logical-model-generation。按需要生成可解析的本体文件、约束或查询，保留语义来源与版本，按问题范围交付。",
+      "notes": "目录选用测试。"
     }
   ],
   "minimum_pass_rate": 0.8,

@@ -1,6 +1,6 @@
 {
   "skill": "scenario-data-requirements-readiness",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -37,6 +37,13 @@
       "prompt": "数据目录里有表名，没有权限和真实样本，能直接判定生产数据已就绪吗？",
       "expected_behavior": "不得判定生产就绪，应标记缺权限和样本验证。",
       "notes": "准备度边界。"
+    },
+    {
+      "id": "scope-01",
+      "type": "should_trigger",
+      "prompt": "为智能盘点反推要接哪些表字段、多久更新，哪些现在能用？",
+      "expected_behavior": "选择 scenario-data-requirements-readiness。按业务判断定位所需数据和物理来源，识别影响任务的可用性缺口，按问题范围交付。",
+      "notes": "目录选用测试。"
     }
   ],
   "minimum_pass_rate": 0.8,

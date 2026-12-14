@@ -1,6 +1,6 @@
 {
   "skill": "risk-based-agent-action-modes",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -51,6 +51,13 @@
       "prompt": "责任人还没定，帮我评估预算调整动作风险并建议人工控制点。",
       "expected_behavior": "执行风险分析并标记责任和授权缺口，交付候选模式，不赋予自动执行权限。",
       "notes": "2026-10-12：待确定风险；未执行独立模型盲测。"
+    },
+    {
+      "id": "scope-01",
+      "type": "should_trigger",
+      "prompt": "智能体能否在无人确认时执行退库？人工接管点怎么设？",
+      "expected_behavior": "选择 risk-based-agent-action-modes。按风险、规则和可恢复性选择行动模式，区分自动、确认与禁止，按问题范围交付。",
+      "notes": "目录选用测试。"
     }
   ],
   "minimum_pass_rate": 0.8,

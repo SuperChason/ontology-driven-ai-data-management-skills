@@ -1,4 +1,4 @@
 interface:
   display_name: "本体工程“五环联动”生命周期"
-  short_description: "用于本体工程“五环联动”生命周期，输出可验证结果"
-  default_prompt: "请使用 $five-ring-ontology-engineering-lifecycle，基于我提供的业务材料完成本体工程“五环联动”生命周期，并明确证据、边界和下一步。"
+  short_description: "按五环规划本体工程的责任、阶段产物、准入条件与持续运营"
+  default_prompt: "使用 $five-ring-ontology-engineering-lifecycle 依据已有成果和场景目标，按五环梳理本次所需的实施路径与验收条件。"

@@ -1,6 +1,6 @@
 {
   "skill": "scenario-related-knowledge-structure",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -37,6 +37,13 @@
       "prompt": "我只有一份来源不明的材料，请直接把其中内容确认成企业规则。",
       "expected_behavior": "应标记来源和确认缺口，不把内容确认为正式规则。",
       "notes": "来源不明。"
+    },
+    {
+      "id": "scope-01",
+      "type": "should_trigger",
+      "prompt": "盘点智能审单要用的制度、案例和专家，给出权威来源和相互冲突的证据。",
+      "expected_behavior": "选择 scenario-related-knowledge-structure。围绕业务判断追溯制度、案例与专家依据，找出冲突和证据缺口，按问题范围交付。",
+      "notes": "目录选用测试。"
     }
   ],
   "minimum_pass_rate": 0.8,

@@ -1,6 +1,6 @@
 {
   "skill": "scenario-related-semantic-modeling",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -37,6 +37,13 @@
       "prompt": "项目包含任务，能不能直接把项目和任务做成父类子类？",
       "expected_behavior": "应识别为组成关系，除非有独立证据证明存在is-a继承。",
       "notes": "继承与组成边界。"
+    },
+    {
+      "id": "scope-01",
+      "type": "should_trigger",
+      "prompt": "按业务语义定义项目包含工序这一关系，属于继承吗，方向怎么定？",
+      "expected_behavior": "选择 scenario-related-semantic-modeling。定义场景中的术语、对象、关系、规则与目标，区分候选和确认口径，按问题范围交付。",
+      "notes": "目录选用测试。"
     }
   ],
   "minimum_pass_rate": 0.8,

@@ -1,4 +1,4 @@
 interface:
   display_name: "用“7+1”规范映射业务语义"
-  short_description: "用于用“7+1”规范映射业务语义，输出可验证结果"
-  default_prompt: "请使用 $seven-plus-one-semantic-mapping，基于我提供的业务材料完成用“7+1”规范映射业务语义，并明确证据、边界和下一步。"
+  short_description: "按 7+1 对照业务知识和缺口，将目标与评价单独核对"
+  default_prompt: "使用 $seven-plus-one-semantic-mapping 按 7+1 映射现有材料，保留来源和确认状态，指出影响业务判断的缺口。"

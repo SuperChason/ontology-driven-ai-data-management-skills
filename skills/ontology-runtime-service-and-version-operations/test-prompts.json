@@ -1,6 +1,6 @@
 {
   "skill": "ontology-runtime-service-and-version-operations",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -51,6 +51,13 @@
       "prompt": "本体服务未开发，只需要灰度、权限和回滚方案，不连接生产系统。",
       "expected_behavior": "交付发布方案、拒绝条件和演练验收设计；不要求先演练，不声明真实拒绝或回滚测试已通过。",
       "notes": "2026-10-12：只设计发布；未执行独立模型盲测。"
+    },
+    {
+      "id": "scope-01",
+      "type": "should_trigger",
+      "prompt": "本体服务如何让两个项目并行使用新旧模型，并在灰度失败时回滚？",
+      "expected_behavior": "选择 ontology-runtime-service-and-version-operations。管理本体服务的版本与访问范围，规划并行发布、监控和回滚，按问题范围交付。",
+      "notes": "目录选用测试。"
     }
   ],
   "minimum_pass_rate": 0.8,

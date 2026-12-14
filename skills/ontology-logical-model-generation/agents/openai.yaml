@@ -1,4 +1,4 @@
 interface:
   display_name: "逻辑本体模型生成"
-  short_description: "按所需技术组合形式化概念模型，保留候选状态、来源与版本追溯"
-  default_prompt: "请使用 $ontology-logical-model-generation，把现有概念模型按本次需要转换为逻辑产物，隔离候选内容并保留来源与版本追溯。"
+  short_description: "按需要生成可解析的本体文件、约束或查询，保留语义来源与版本"
+  default_prompt: "使用 $ontology-logical-model-generation 把已有语义转换为本次指定的逻辑模型产物，核对引用和可执行的检查。"

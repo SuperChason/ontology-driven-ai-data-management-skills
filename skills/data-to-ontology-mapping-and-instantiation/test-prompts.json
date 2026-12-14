@@ -1,6 +1,6 @@
 {
   "skill": "data-to-ontology-mapping-and-instantiation",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -51,6 +51,13 @@
       "prompt": "已给候选逻辑模型，没有真实样本。请合成两条明确标注的数据演示字段和关系映射，不做增量接入。",
       "expected_behavior": "交付候选映射及标为合成的样例，记录假设并做适用技术校验；不编造真实来源，不要求生产样本或增量维护工程。",
       "notes": "2026-10-12：合成映射示例；未执行独立模型盲测。"
+    },
+    {
+      "id": "scope-01",
+      "type": "should_trigger",
+      "prompt": "已知台账主键、字段和逻辑本体，请把台账记录转换为可溯源的 RDF 实例。",
+      "expected_behavior": "选择 data-to-ontology-mapping-and-instantiation。把已知记录与字段映射到本体，核对实体标识、实例和来源，按问题范围交付。",
+      "notes": "目录选用测试。"
     }
   ],
   "minimum_pass_rate": 0.8,

@@ -1,6 +1,6 @@
 {
   "skill": "ontology-model-multilayer-quality-gate",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -51,6 +51,13 @@
       "prompt": "模型有解析错误和业务口径冲突，专家暂时不在；只做审查，给证据与准入结论，不改文件。",
       "expected_behavior": "完成可做的审查，列出错误位置、口径冲突与专家待确认项；不以错误清零或专家到场为报告完成条件，不判生产通过。",
       "notes": "2026-10-12：只审查不修复；未执行独立模型盲测。"
+    },
+    {
+      "id": "scope-01",
+      "type": "should_trigger",
+      "prompt": "审查一个本体的语法、类层级、实例约束和来源，判断能否注册生产版本。",
+      "expected_behavior": "选择 ontology-model-multilayer-quality-gate。分层核对本体结构、业务含义与独立证据，明确缺陷影响和准入范围，按问题范围交付。",
+      "notes": "目录选用测试。"
     }
   ],
   "minimum_pass_rate": 0.8,

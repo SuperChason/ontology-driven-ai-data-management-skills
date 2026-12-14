@@ -1,6 +1,6 @@
 {
   "skill": "seven-plus-one-semantic-mapping",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -51,6 +51,13 @@
       "prompt": "请把这段合同审核设想按7+1做候选映射，来源还没核实，责任人待定。",
       "expected_behavior": "输出分区的候选语义、来源和责任缺口，不伪造来源，不因未经业务确认停止，也不写成生产规则。",
       "notes": "2026-10-12：未确认候选映射；未执行独立模型盲测。"
+    },
+    {
+      "id": "scope-01",
+      "type": "should_trigger",
+      "prompt": "M1 是制度草案。“借用人归还设备时填写资产编号，管理员核对后关闭借用单。部门管理员可查看本部门设备。”按照 7+1 映射，给出缺口。",
+      "expected_behavior": "选择 seven-plus-one-semantic-mapping。按 7+1 对照业务知识和缺口，将目标与评价单独核对，按问题范围交付。",
+      "notes": "目录选用测试。"
     }
   ],
   "minimum_pass_rate": 0.8,

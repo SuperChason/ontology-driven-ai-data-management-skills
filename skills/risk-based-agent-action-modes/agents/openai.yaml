@@ -1,4 +1,4 @@
 interface:
   display_name: "基于风险的三类行动模式选择"
-  short_description: "用于基于风险的三类行动模式选择，输出可验证结果"
-  default_prompt: "请使用 $risk-based-agent-action-modes，基于我提供的业务材料完成基于风险的三类行动模式选择，并明确证据、边界和下一步。"
+  short_description: "按风险、规则和可恢复性选择行动模式，区分自动、确认与禁止"
+  default_prompt: "使用 $risk-based-agent-action-modes 评估这些动作可自动执行到哪一步，明确授权条件和人工接管点。"

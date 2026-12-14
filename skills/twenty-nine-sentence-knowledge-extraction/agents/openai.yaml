@@ -1,4 +1,4 @@
 interface:
   display_name: "用“29句话”提取业务知识"
-  short_description: "用于用“29句话”提取业务知识，输出可验证结果"
-  default_prompt: "请使用 $twenty-nine-sentence-knowledge-extraction，基于我提供的业务材料完成用“29句话”提取业务知识，并明确证据、边界和下一步。"
+  short_description: "按 29 类建模语句提取可追溯知识，保留例外和待确认项"
+  default_prompt: "使用 $twenty-nine-sentence-knowledge-extraction 按“29 句话”从材料提取相关业务知识，标明类别编号、证据和待确认项。"

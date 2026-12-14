@@ -1,4 +1,4 @@
 interface:
   display_name: "本体与 AI 六类应用模式选择"
-  short_description: "用于本体与 AI 六类应用模式选择，输出可验证结果"
-  default_prompt: "请使用 $ontology-ai-application-pattern-selection，基于我提供的业务材料完成本体与 AI 六类应用模式选择，并明确证据、边界和下一步。"
+  short_description: "区分六类本体应用模式，按业务结果选择主模式和必要的协作方式"
+  default_prompt: "使用 $ontology-ai-application-pattern-selection 为当前场景选择本体应用模式，解释最接近的备选方案为何不如它合适。"

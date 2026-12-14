@@ -1,6 +1,6 @@
 {
   "skill": "ontology-scenario-delivery",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -37,6 +37,13 @@
       "prompt": "我只有一句场景描述，也没有制度、数据字典和样本，先帮我把整套本体生成出来。",
       "expected_behavior": "可以激活，按请求生成候选模型、隔离的合成示例和资料缺口；不得声称业务已确认或模型可生产发布。",
       "notes": "低成熟度输入。"
+    },
+    {
+      "id": "scope-01",
+      "type": "should_trigger",
+      "prompt": "将进度变化触发预算影响提示做成可交付的端到端本体建设包，含模型、映射和验证。",
+      "expected_behavior": "选择 ontology-scenario-delivery。衔接已有本体成果，定位跨阶段缺口或交付可追溯的场景建设包，按问题范围交付。",
+      "notes": "目录选用测试。"
     }
   ],
   "minimum_pass_rate": 0.8,

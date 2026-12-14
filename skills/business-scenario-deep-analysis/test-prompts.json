@@ -1,6 +1,6 @@
 {
   "skill": "business-scenario-deep-analysis",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -37,6 +37,13 @@
       "prompt": "只有目标流程设想，没有现状资料，直接给我正式场景验收结论。",
       "expected_behavior": "应标记假设并要求现状证据和样本，不给正式验收。",
       "notes": "缺少现状证据。"
+    },
+    {
+      "id": "scope-01",
+      "type": "should_trigger",
+      "prompt": "把领料归还业务梳理成含返工、异常和责任交接的完整场景规格。",
+      "expected_behavior": "选择 business-scenario-deep-analysis。还原业务过程和异常分支，形成可核对的场景规格与首期范围，按问题范围交付。",
+      "notes": "目录选用测试。"
     }
   ],
   "minimum_pass_rate": 0.8,

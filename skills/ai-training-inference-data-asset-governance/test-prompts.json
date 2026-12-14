@@ -1,6 +1,6 @@
 {
   "skill": "ai-training-inference-data-asset-governance",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -51,6 +51,13 @@
       "prompt": "我们有训练样本、在线事实和推理日志，责任人还没定，先分类并标出责任缺口。",
       "expected_behavior": "完成分类和责任缺口分析；不假定资产已获生产授权，也不要求先指定责任人再开始。",
       "notes": "2026-10-12：责任缺口治理；未执行独立模型盲测。"
+    },
+    {
+      "id": "scope-01",
+      "type": "should_trigger",
+      "prompt": "把训练样本、推理依据和在线输出分开建资产目录，给出血缘和授权要求。",
+      "expected_behavior": "选择 ai-training-inference-data-asset-governance。区分训练与在线推理资产，追溯事实、规则、输出和授权范围，按问题范围交付。",
+      "notes": "目录选用测试。"
     }
   ],
   "minimum_pass_rate": 0.8,

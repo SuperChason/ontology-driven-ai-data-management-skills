@@ -1,6 +1,6 @@
 {
   "skill": "action-contract-execution-feedback-loop",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -51,6 +51,13 @@
       "prompt": "动作控制模式未定、接口还没有开发，请先给出审批单创建 Action 的候选契约和测试设计，不调用系统。",
       "expected_behavior": "交付候选契约、控制模式假设、失败策略和用例预期；不因接口缺失停止，不声明实际用例通过。",
       "notes": "2026-10-12：候选契约与未建设接口；未执行独立模型盲测。"
+    },
+    {
+      "id": "scope-01",
+      "type": "should_trigger",
+      "prompt": "我们的领料单创建 Action 提交超时，没拿到回执。接口文档只写了可用业务流水号查状态。现在能直接重发吗？",
+      "expected_behavior": "选择 action-contract-execution-feedback-loop。定义业务动作的输入、权限和执行效果，处理超时、防重与回执，按问题范围交付。",
+      "notes": "目录选用测试。"
     }
   ],
   "minimum_pass_rate": 0.8,

@@ -1,6 +1,6 @@
 {
   "skill": "five-ring-ontology-engineering-lifecycle",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -51,6 +51,13 @@
       "prompt": "只给本体建设五环路线图，已有场景和原型，不需要现在生成建设包或部署。",
       "expected_behavior": "复用输入并完成路线与准入条件，不自动调用全链路生成全部产物，不等真实上线才能交付。",
       "notes": "2026-10-12：规划完成边界；未执行独立模型盲测。"
+    },
+    {
+      "id": "scope-01",
+      "type": "should_trigger",
+      "prompt": "按五环安排从本体原型到上线的人员分工和里程碑。",
+      "expected_behavior": "选择 five-ring-ontology-engineering-lifecycle。按五环规划本体工程的责任、阶段产物、准入条件与持续运营，按问题范围交付。",
+      "notes": "目录选用测试。"
     }
   ],
   "minimum_pass_rate": 0.8,

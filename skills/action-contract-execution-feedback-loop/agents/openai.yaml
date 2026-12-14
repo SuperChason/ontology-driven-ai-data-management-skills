@@ -1,4 +1,4 @@
 interface:
   display_name: "Action 契约与“校验—执行—反馈”闭环"
-  short_description: "用于Action 契约与“校验—执行—反馈”闭环，输出可验证结果"
-  default_prompt: "请使用 $action-contract-execution-feedback-loop，基于我提供的业务材料完成Action 契约与“校验—执行—反馈”闭环，并明确证据、边界和下一步。"
+  short_description: "定义业务动作的输入、权限和执行效果，处理超时、防重与回执"
+  default_prompt: "使用 $action-contract-execution-feedback-loop 针对这个业务动作明确执行条件、可核验结果和异常处理办法。"

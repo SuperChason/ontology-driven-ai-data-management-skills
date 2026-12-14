@@ -1,6 +1,6 @@
 {
   "skill": "intent-driven-minimal-ontology-loading",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -51,6 +51,13 @@
       "prompt": "用户要看本月合同付款风险，我们已有项目范围和只读查询权限。请设计最小加载，风险分析与付款汇总会共用合同关系。",
       "expected_behavior": "保留共享资源与子意图依赖，复用现有范围和只读权限；只澄清会改变关键数据或授权的未决歧义。",
       "notes": "2026-10-12：局部歧义与依赖；未执行独立模型盲测。"
+    },
+    {
+      "id": "scope-01",
+      "type": "should_trigger",
+      "prompt": "同一问法涉及不同业务域，智能体本次该只加载哪个子本体，取多长时间窗？",
+      "expected_behavior": "选择 intent-driven-minimal-ontology-loading。按当前意图选取子本体、事实和规则，设置渐进检索与停止条件，按问题范围交付。",
+      "notes": "目录选用测试。"
     }
   ],
   "minimum_pass_rate": 0.8,

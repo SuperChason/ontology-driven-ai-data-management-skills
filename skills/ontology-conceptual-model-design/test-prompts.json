@@ -1,6 +1,6 @@
 {
   "skill": "ontology-conceptual-model-design",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -44,6 +44,13 @@
       "prompt": "只评审项目包含任务的组成关系，没有动作、继承或状态设计，给我一个可审查概念图。",
       "expected_behavior": "交付组成关系图及必要定义来源，不误建is-a，不为了固定输出增画十类视图。",
       "notes": "2026-10-12：按问题选视图；未执行独立模型盲测。"
+    },
+    {
+      "id": "scope-01",
+      "type": "should_trigger",
+      "prompt": "按现有的语义清单画一张业务专家评审用的本体概念关系图。",
+      "expected_behavior": "选择 ontology-conceptual-model-design。把已有业务语义画成专家可审查的概念视图，定位跨图不一致，按问题范围交付。",
+      "notes": "目录选用测试。"
     }
   ],
   "minimum_pass_rate": 0.8,

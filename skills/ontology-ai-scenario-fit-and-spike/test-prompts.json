@@ -1,6 +1,6 @@
 {
   "skill": "ontology-ai-scenario-fit-and-spike",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -51,6 +51,13 @@
       "prompt": "只有合同审核流程描述，真实样本下周才能拿到，先给本体适配初判和验证方案。",
       "expected_behavior": "交付带未知项的初判和采样验证方案，不等待样本、不编造穿刺结果或固定凑样本数。",
       "notes": "2026-10-12：无样本初判；未执行独立模型盲测。"
+    },
+    {
+      "id": "scope-01",
+      "type": "should_trigger",
+      "prompt": "团队在同一张巡检表里每周按车间统计超期未检设备数，设备编码统一，逾期口径固定。这个需求值得用本体吗？",
+      "expected_behavior": "选择 ontology-ai-scenario-fit-and-spike。判断本体是否值得投入，找到首个能与现有做法比较的验证切口，按问题范围交付。",
+      "notes": "目录选用测试。"
     }
   ],
   "minimum_pass_rate": 0.8,

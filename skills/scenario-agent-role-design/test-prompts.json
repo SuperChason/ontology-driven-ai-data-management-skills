@@ -1,6 +1,6 @@
 {
   "skill": "scenario-agent-role-design",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -44,6 +44,13 @@
       "prompt": "我们只想分析发票资料补全中 Agent 和人工如何分工，没有决定要采用本体。",
       "expected_behavior": "直接完成 Agent 候选任务和责任边界；不把本体适配或完整本体建设设为前提。",
       "notes": "2026-10-12：无需本体前置；未执行独立模型盲测。"
+    },
+    {
+      "id": "scope-01",
+      "type": "should_trigger",
+      "prompt": "在物资验收入库环节，智能体、仓管员和系统如何分工？",
+      "expected_behavior": "选择 scenario-agent-role-design。从具体业务任务确定智能体能做什么，划分人工与系统的职责，按问题范围交付。",
+      "notes": "目录选用测试。"
     }
   ],
   "minimum_pass_rate": 0.8,

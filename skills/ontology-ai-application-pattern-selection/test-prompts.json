@@ -1,6 +1,6 @@
 {
   "skill": "ontology-ai-application-pattern-selection",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -51,6 +51,13 @@
       "prompt": "适配尚未实测，请基于合同审核场景比较本体应用模式和普通检索方案。",
       "expected_behavior": "按现有证据交付候选模式和轻量替代比较，列验证条件，不因适配未通过拒绝分析或声称正式建设已准入。",
       "notes": "2026-10-12：候选比较；未执行独立模型盲测。"
+    },
+    {
+      "id": "scope-01",
+      "type": "should_trigger",
+      "prompt": "已决定引入本体，用六类应用模式比较自主运营和多场景统筹。",
+      "expected_behavior": "选择 ontology-ai-application-pattern-selection。区分六类本体应用模式，按业务结果选择主模式和必要的协作方式，按问题范围交付。",
+      "notes": "目录选用测试。"
     }
   ],
   "minimum_pass_rate": 0.8,

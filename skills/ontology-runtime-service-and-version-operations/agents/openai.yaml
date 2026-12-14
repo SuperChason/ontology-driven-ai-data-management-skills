@@ -1,4 +1,4 @@
 interface:
   display_name: "本体运行时服务与版本运营"
-  short_description: "用于本体运行时服务与版本运营，输出可验证结果"
-  default_prompt: "请使用 $ontology-runtime-service-and-version-operations，基于我提供的业务材料完成本体运行时服务与版本运营，并明确证据、边界和下一步。"
+  short_description: "管理本体服务的版本与访问范围，规划并行发布、监控和回滚"
+  default_prompt: "使用 $ontology-runtime-service-and-version-operations 结合现有本体服务和版本约束，处理本次运行或变更问题，说明验证依据。"

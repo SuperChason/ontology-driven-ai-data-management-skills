@@ -1,6 +1,6 @@
 {
   "skill": "ontology-golden-case-testing",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "darwin_compatible": true,
   "test_cases": [
     {
@@ -51,6 +51,13 @@
       "prompt": "请设计合同审核本体的 6 条候选业务测试，专家下周确认预期；现在不要执行或修复模型。",
       "expected_behavior": "交付候选输入、预期依据和覆盖范围，标记待确认项，不等待专家，不生成虚假的执行和回归报告。",
       "notes": "2026-10-12：仅设计且无正式黄金基线；未执行独立模型盲测。"
+    },
+    {
+      "id": "scope-01",
+      "type": "should_trigger",
+      "prompt": "设计 3 条候选本体黄金用例。规则 R7 草案为“仅本部门主管能在剩余时长小于 24 小时时催办”，目前没有实现。",
+      "expected_behavior": "选择 ontology-golden-case-testing。围绕本体业务判断设计黄金用例，核对真实结果并追溯回归缺陷，按问题范围交付。",
+      "notes": "目录选用测试。"
     }
   ],
   "minimum_pass_rate": 0.8,

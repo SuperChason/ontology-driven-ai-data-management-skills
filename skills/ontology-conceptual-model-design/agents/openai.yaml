@@ -1,4 +1,4 @@
 interface:
   display_name: "本体概念模型设计"
-  short_description: "把场景语义组织成业务专家可审查的多视图模型"
-  default_prompt: "请使用 $ontology-conceptual-model-design，按本次评审问题组织场景语义与必要视图，隔离候选内容并给出专家待确认问题。"
+  short_description: "把已有业务语义画成专家可审查的概念视图，定位跨图不一致"
+  default_prompt: "使用 $ontology-conceptual-model-design 根据评审问题组织概念模型视图，区分候选语义和已确认内容。"

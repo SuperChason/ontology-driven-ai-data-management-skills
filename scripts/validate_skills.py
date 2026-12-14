@@ -116,16 +116,13 @@ def validate_skill(skill_dir: Path) -> list[str]:
     if len(text.splitlines()) > 500:
         errors.append(f"{skill_dir.name}: SKILL.md exceeds 500 lines")
 
-    output_heading = "## 固定输出"
-    if text.count(output_heading) != 1:
-        errors.append(f"{skill_dir.name}: expected exactly one level-2 fixed-output section")
-    else:
-        output_section = text.split(output_heading, 1)[1].split("\n## ", 1)[0]
-        output_items = [line for line in output_section.splitlines() if line.startswith("- ")]
-        if len(output_items) < 3:
-            errors.append(f"{skill_dir.name}: fixed-output section needs at least 3 named deliverables")
+    instructions = text.split("---\n", 2)[-1].split("## 审计信息", 1)[0]
+    if not re.search(r"(?m)^# \S", instructions) or not re.search(r"(?m)^[^#\s]", instructions):
+        errors.append(f"{skill_dir.name}: missing title or task instructions")
+    if re.search(r"(?m)^## 固定输出\s*$", instructions):
+        errors.append(f"{skill_dir.name}: replace the fixed checklist with task-specific guidance")
     if GENERIC_OUTPUT_BOILERPLATE in text:
-        errors.append(f"{skill_dir.name}: fixed-output section still uses generic boilerplate")
+        errors.append(f"{skill_dir.name}: instructions contain generic boilerplate")
 
     for relative_reference in re.findall(r"\]\((references/[^)#]+)", text):
         if not (skill_dir / relative_reference).is_file():
@@ -152,6 +149,12 @@ def validate_skill(skill_dir: Path) -> list[str]:
             cases = payload.get("test_cases")
             if not isinstance(cases, list) or len(cases) < 3:
                 errors.append(f"{skill_dir.name}: expected at least 3 test cases")
+            elif not any(
+                case.get("id") == "scope-01" and case.get("type") == "should_trigger"
+                and case.get("prompt") and skill_dir.name in case.get("expected_behavior", "")
+                for case in cases
+            ):
+                errors.append(f"{skill_dir.name}: missing scope-01 routing case")
 
     openai_file = skill_dir / "agents" / "openai.yaml"
     if openai_file.is_file():
@@ -159,6 +162,9 @@ def validate_skill(skill_dir: Path) -> list[str]:
         for field in ("display_name", "short_description", "default_prompt"):
             if not re.search(rf"(?m)^\s+{field}:\s*.+$", openai_text):
                 errors.append(f"{skill_dir.name}: missing agents/openai.yaml {field}")
+
+        if f"${skill_dir.name} " not in (scalar("  default_prompt", openai_text) or ""):
+            errors.append(f"{skill_dir.name}: default prompt must name this skill")
 
     return errors
 
